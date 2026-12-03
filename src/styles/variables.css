@@ -1,0 +1,80 @@
+:root {
+  --bg-primary: #14161b;
+  --bg-secondary: #1c1f26;
+  --bg-tertiary: #262a34;
+  --bg-code: #101217;
+  --bg-navbar: rgba(20, 22, 27, 0.92);
+  --accent-primary: #88a2f7;
+  --accent-primary-hover: #a2b7fa;
+  --accent-secondary: #d297ba;
+  --accent-surface: rgba(136, 162, 247, 0.14);
+  --text-primary: #e6e8ee;
+  --text-secondary: #b7bcc9;
+  --text-muted: #979dad;
+  --text-inverse: #131620;
+  --border-subtle: #303542;
+  --border-strong: #727888;
+  --status-draft-text: #f5ca64;
+  --status-draft-bg: rgba(234, 179, 8, 0.14);
+  --modal-backdrop: rgba(8, 10, 14, 0.8);
+  --shadow-card: 0 10px 25px -5px rgba(8, 10, 14, 0.36);
+
+  --font-display: var(--font-next-display), system-ui, -apple-system, sans-serif;
+  --font-sans: var(--font-next-sans), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-next-mono), 'Consolas', monospace;
+
+  --text-xs: clamp(0.75rem, 0.73rem + 0.1vw, 0.8125rem);
+  --text-sm: clamp(0.875rem, 0.85rem + 0.12vw, 0.9375rem);
+  --text-base: clamp(1rem, 0.97rem + 0.18vw, 1.0625rem);
+  --text-lg: clamp(1.125rem, 1.08rem + 0.25vw, 1.25rem);
+  --text-xl: clamp(1.375rem, 1.28rem + 0.5vw, 1.5625rem);
+  --text-2xl: clamp(1.625rem, 1.45rem + 0.9vw, 1.953rem);
+  --text-3xl: clamp(1.95rem, 1.68rem + 1.35vw, 2.441rem);
+  --text-4xl: clamp(2.35rem, 1.92rem + 2.15vw, 3.052rem);
+
+  --leading-tight: 1.15;
+  --leading-snug: 1.25;
+  --leading-normal: 1.6;
+  --leading-relaxed: 1.68;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+
+  --measure: 68ch;
+  --container-max: 1140px;
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-full: 9999px;
+  --transition-fast: 0.2s ease;
+}
+
+[data-theme="light"] {
+  --bg-primary: #f4f5f7;
+  --bg-secondary: #fbfbfc;
+  --bg-tertiary: #e4e7ed;
+  --bg-code: #eaedf2;
+  --bg-navbar: rgba(244, 245, 247, 0.94);
+  --accent-primary: #394eb5;
+  --accent-primary-hover: #2d3f96;
+  --accent-secondary: #823f67;
+  --accent-surface: rgba(57, 78, 181, 0.12);
+  --text-primary: #1f232b;
+  --text-secondary: #474e5c;
+  --text-muted: #5d6473;
+  --text-inverse: #fbfbfc;
+  --border-subtle: #d2d7e0;
+  --border-strong: #757c8a;
+  --status-draft-text: #8c4308;
+  --status-draft-bg: rgba(180, 83, 9, 0.12);
+  --modal-backdrop: rgba(31, 35, 43, 0.56);
+  --shadow-card: 0 10px 25px -5px rgba(31, 35, 43, 0.08);
+}
