@@ -44,7 +44,8 @@ export function describeError(error, action) {
     return `${action}: la contraseña de administración ya no es válida. No se guardó nada; pulsa «Salir del CMS» y vuelve a entrar.`;
   }
   if (status === 503) {
-    return `${action}: el servidor no tiene configurada la contraseña de administración. No se guardó nada.`;
+    const detail = detailText(error.detail);
+    return `${action}: el servidor no está disponible por ahora${detail ? ` (${detail})` : ''}. No se guardó nada; inténtalo de nuevo en unos segundos.`;
   }
   if (status === 404) {
     return `${action}: el elemento ya no existe (quizá se eliminó en otra pestaña). Actualiza la página.`;

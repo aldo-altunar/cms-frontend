@@ -23,7 +23,8 @@ export function describeLoginError(error, { stored = false } = {}) {
     return 'No hay conexión con el servidor del CMS. Revisa tu conexión e inténtalo de nuevo; si el servidor estaba en reposo, puede tardar hasta un minuto en responder.';
   }
   if (status === 503) {
-    return 'El servidor todavía no tiene configurada la contraseña de administración.';
+    const detail = typeof error?.detail === 'string' ? error.detail : '';
+    return detail || 'El servidor no está disponible por ahora. Inténtalo de nuevo en unos segundos.';
   }
   return `El servidor tuvo un problema (error ${status}). Inténtalo de nuevo en unos minutos.`;
 }
