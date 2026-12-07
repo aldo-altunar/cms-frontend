@@ -7,7 +7,8 @@ const SNIPPET_BUTTONS = [
   ['h3', 'Subsección'],
   ['code', 'Código'],
   ['callout', 'Nota'],
-  ['image', 'Imagen por URL']
+  ['image', 'Imagen por URL'],
+  ['video', 'Video por enlace']
 ];
 
 function CoverFieldset({ editor }) {
@@ -111,9 +112,10 @@ function TextFieldset({ editor }) {
           {SNIPPET_BUTTONS.map(([kind, label]) => (
             <button key={kind} type="button" className="tool-btn" onClick={() => insertSection(kind)}>{label}</button>
           ))}
-          <button type="button" className="tool-btn" onClick={() => sectionMediaFileRef.current?.click()}>Subir imagen o video</button>
-          <input ref={sectionMediaFileRef} type="file" accept="image/*,video/*" hidden onChange={handleMediaFile} />
+          <button type="button" className="tool-btn" onClick={() => sectionMediaFileRef.current?.click()}>Subir imagen</button>
+          <input ref={sectionMediaFileRef} type="file" accept="image/*" hidden onChange={handleMediaFile} />
         </div>
+        <p className="cms-field-hint">Las imágenes que subas pueden pesar hasta 2 MB. Para videos, usa «Video por enlace» y pega una dirección de YouTube.</p>
       </div>
 
       <div className="form-group">

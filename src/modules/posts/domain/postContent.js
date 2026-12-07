@@ -60,14 +60,17 @@ export function getYouTubeEmbedUrl(url) {
 
   try {
     const parsedUrl = new URL(url);
+    if (parsedUrl.protocol !== 'https:') return '';
     if (parsedUrl.hostname === 'youtu.be') {
-      return parsedUrl.pathname.slice(1)
-        ? `https://www.youtube.com/embed/${parsedUrl.pathname.slice(1)}`
-        : '';
+      const videoId = parsedUrl.pathname.slice(1).split('/')[0];
+      return /^[A-Za-z0-9_-]{11}$/.test(videoId) ? `https://www.youtube.com/embed/${videoId}` : '';
     }
-    if (parsedUrl.hostname === 'youtube.com' || parsedUrl.hostname === 'www.youtube.com') {
+    if (
+      (parsedUrl.hostname === 'youtube.com' || parsedUrl.hostname === 'www.youtube.com') &&
+      parsedUrl.pathname === '/watch'
+    ) {
       const videoId = parsedUrl.searchParams.get('v');
-      return videoId ? `https://www.youtube.com/embed/${videoId}` : '';
+      return videoId && /^[A-Za-z0-9_-]{11}$/.test(videoId) ? `https://www.youtube.com/embed/${videoId}` : '';
     }
   } catch {
     return '';

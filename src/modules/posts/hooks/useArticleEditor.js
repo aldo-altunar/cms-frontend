@@ -2,7 +2,7 @@
 
 import { useCallback, useState } from 'react';
 import { apiClient } from '@/shared/http/apiClient';
-import { readFileAsDataUrl, takeSelectedFile } from '@/shared/files/readFileAsDataUrl';
+import { MAX_IMAGE_BYTES, readFileAsDataUrl, takeSelectedFile } from '@/shared/files/readFileAsDataUrl';
 import { PUBLIC_LINKS, describeError, hasSameContent, notice } from '@/modules/cms/domain/notices';
 import {
   INITIAL_ARTICLE,
@@ -59,7 +59,11 @@ export function useArticleEditor({ setFeedback, reloadAll, activitySiteId, navig
     const file = takeSelectedFile(event);
     if (!file) return;
     if (!accepts.some((prefix) => file.type.startsWith(prefix))) {
-      setFeedback(notice.error(`"${file.name}" no es un archivo válido. Elige ${accepts.includes('video/') ? 'una imagen o un video' : 'una imagen'}.`));
+      setFeedback(notice.error(`"${file.name}" no es un archivo válido. Elige una imagen.`));
+      return;
+    }
+    if (file.size > MAX_IMAGE_BYTES) {
+      setFeedback(notice.error(`"${file.name}" supera el límite de 2 MB. Elige una imagen más pequeña.`));
       return;
     }
     readFileAsDataUrl(
@@ -76,8 +80,8 @@ export function useArticleEditor({ setFeedback, reloadAll, activitySiteId, navig
     });
 
   const handleSectionMediaFile = (event, selection, onInserted) =>
-    readMedia(event, ['image/', 'video/'], (file, dataUrl) => {
-      const result = insertSectionSnippet(file.type.startsWith('video/') ? 'video' : 'image', selection, dataUrl);
+    readMedia(event, ['image/'], (file, dataUrl) => {
+      const result = insertSectionSnippet('image', selection, dataUrl);
       onInserted?.(result);
     });
 

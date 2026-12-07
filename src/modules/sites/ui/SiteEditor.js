@@ -133,22 +133,47 @@ export default function SiteEditor({ editor, feedback }) {
           <div className="site-bottom-media-grid">
             <div className="form-group">
               <label htmlFor="site-media-type">Multimedia</label>
-              <select id="site-media-type" className="form-control" value={form.mediaType} onChange={(e) => setFormField('mediaType')(e.target.value)}>
+              <select
+                id="site-media-type"
+                className="form-control"
+                value={form.mediaType}
+                onChange={(e) => {
+                  const mediaType = e.target.value;
+                  if (mediaType !== form.mediaType) {
+                    setFormField('mediaType')(mediaType);
+                    setFormField('mediaUrl')('');
+                  }
+                }}
+              >
                 <option value="none">Sin multimedia</option>
                 <option value="image">Imagen</option>
                 <option value="video">Video</option>
               </select>
             </div>
-            <div className="form-group">
-              <label htmlFor="site-media-url">Dirección o archivo</label>
-              <div className="site-media-url-row">
-                <input id="site-media-url" type="text" className="form-control" value={form.mediaUrl} onChange={(e) => setFormField('mediaUrl')(e.target.value)} />
-                <button type="button" className="btn btn-secondary" onClick={() => mediaFileRef.current?.click()}>
-                  Subir archivo
-                </button>
-                <input ref={mediaFileRef} type="file" accept="image/*,video/*" hidden onChange={editor.handleMediaFile} />
+            {form.mediaType !== 'none' && (
+              <div className="form-group">
+                <label htmlFor="site-media-url">{form.mediaType === 'video' ? 'Enlace de YouTube' : 'Dirección de imagen'}</label>
+                <div className="site-media-url-row">
+                  <input
+                    id="site-media-url"
+                    type={form.mediaType === 'video' ? 'url' : 'text'}
+                    className="form-control"
+                    placeholder={form.mediaType === 'video' ? 'https://www.youtube.com/watch?v=…' : 'https://…'}
+                    value={form.mediaUrl}
+                    onChange={(e) => setFormField('mediaUrl')(e.target.value)}
+                  />
+                  {form.mediaType === 'image' && (
+                    <>
+                      <button type="button" className="btn btn-secondary" onClick={() => mediaFileRef.current?.click()}>
+                        Subir imagen
+                      </button>
+                      <input ref={mediaFileRef} type="file" accept="image/*" hidden onChange={editor.handleMediaFile} />
+                    </>
+                  )}
+                </div>
+                <p className="cms-field-hint">Las imágenes que subas pueden pesar hasta 2 MB. Los videos se muestran desde YouTube; no se guardan archivos de video.</p>
               </div>
-            </div>
+            )}
           </div>
           <SectionCards editor={editor} />
         </fieldset>

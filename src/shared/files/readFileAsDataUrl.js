@@ -1,3 +1,5 @@
+export const MAX_IMAGE_BYTES = 2 * 1024 * 1024;
+
 export function readFileAsDataUrl(file, onLoad, onError = () => {}) {
   const reader = new FileReader();
   reader.onload = () => onLoad(String(reader.result || ''));

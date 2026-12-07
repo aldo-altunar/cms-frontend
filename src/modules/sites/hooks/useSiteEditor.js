@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { apiClient } from '@/shared/http/apiClient';
 import { downloadTextFile } from '@/shared/files/downloadTextFile';
-import { readFileAsDataUrl, takeSelectedFile } from '@/shared/files/readFileAsDataUrl';
+import { MAX_IMAGE_BYTES, readFileAsDataUrl, takeSelectedFile } from '@/shared/files/readFileAsDataUrl';
 import { describeError, hasSameContent, notice } from '@/modules/cms/domain/notices';
 import {
   DEFAULT_TEMPLATE_KEY,
@@ -131,16 +131,19 @@ export function useSiteEditor({ setFeedback, reloadAll, onActivate, isActive }) 
   const handleMediaFile = (event) => {
     const file = takeSelectedFile(event);
     if (!file) return;
-    const isVideo = file.type.startsWith('video/');
-    if (!isVideo && !file.type.startsWith('image/')) {
-      setFeedback(notice.error(`"${file.name}" no es una imagen ni un video. Elige otro archivo.`));
+    if (!file.type.startsWith('image/')) {
+      setFeedback(notice.error('Los videos se agregan con un enlace de YouTube; no se pueden subir archivos de video.'));
+      return;
+    }
+    if (file.size > MAX_IMAGE_BYTES) {
+      setFeedback(notice.error(`"${file.name}" supera el límite de 2 MB. Elige una imagen más pequeña.`));
       return;
     }
     readFileAsDataUrl(
       file,
       (dataUrl) => {
-        setForm((previous) => ({ ...previous, mediaType: isVideo ? 'video' : 'image', mediaUrl: dataUrl }));
-        setFeedback(notice.info(`${isVideo ? 'Video' : 'Imagen'} "${file.name}" lista. Guarda el sitio para conservarla.`));
+        setForm((previous) => ({ ...previous, mediaType: 'image', mediaUrl: dataUrl }));
+        setFeedback(notice.info(`Imagen "${file.name}" lista. Guarda el sitio para conservarla.`));
       },
       () => setFeedback(notice.error(`No se pudo leer "${file.name}". Prueba con otro archivo.`))
     );
