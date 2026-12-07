@@ -136,7 +136,7 @@ export function useSiteEditor({ setFeedback, reloadAll, onActivate, isActive }) 
       return;
     }
     if (file.size > MAX_IMAGE_BYTES) {
-      setFeedback(notice.error(`"${file.name}" supera el límite de 2 MB. Elige una imagen más pequeña.`));
+      setFeedback(notice.error(`"${file.name}" supera el límite de 1 MB. Elige una imagen más pequeña.`));
       return;
     }
     readFileAsDataUrl(

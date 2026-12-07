@@ -115,7 +115,7 @@ function TextFieldset({ editor }) {
           <button type="button" className="tool-btn" onClick={() => sectionMediaFileRef.current?.click()}>Subir imagen</button>
           <input ref={sectionMediaFileRef} type="file" accept="image/*" hidden onChange={handleMediaFile} />
         </div>
-        <p className="cms-field-hint">Las imágenes que subas pueden pesar hasta 2 MB. Para videos, usa «Video por enlace» y pega una dirección de YouTube.</p>
+        <p className="cms-field-hint">Las imágenes que subas pueden pesar hasta 1 MB. Para videos, usa «Video por enlace» y pega una dirección de YouTube.</p>
       </div>
 
       <div className="form-group">

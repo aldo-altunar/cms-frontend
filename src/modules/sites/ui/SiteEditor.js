@@ -171,7 +171,7 @@ export default function SiteEditor({ editor, feedback }) {
                     </>
                   )}
                 </div>
-                <p className="cms-field-hint">Las imágenes que subas pueden pesar hasta 2 MB. Los videos se muestran desde YouTube; no se guardan archivos de video.</p>
+                <p className="cms-field-hint">Las imágenes que subas pueden pesar hasta 1 MB. Los videos se muestran desde YouTube; no se guardan archivos de video.</p>
               </div>
             )}
           </div>
