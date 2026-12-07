@@ -40,6 +40,12 @@ export function describeError(error, action) {
   if (status === 0) {
     return `${action}: no hay conexión con el servidor del CMS. No se guardó nada; revisa la conexión e inténtalo de nuevo.`;
   }
+  if (status === 401) {
+    return `${action}: la contraseña de administración ya no es válida. No se guardó nada; pulsa «Salir del CMS» y vuelve a entrar.`;
+  }
+  if (status === 503) {
+    return `${action}: el servidor no tiene configurada la contraseña de administración. No se guardó nada.`;
+  }
   if (status === 404) {
     return `${action}: el elemento ya no existe (quizá se eliminó en otra pestaña). Actualiza la página.`;
   }

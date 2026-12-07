@@ -1,9 +1,12 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { SESSION_MESSAGES, SESSION_STATUS } from '@/modules/cms/domain/adminSession';
 import { CMS_TARGETS, TARGET_LABELS, resolveConnection } from '@/modules/cms/domain/navigation';
+import { useAdminSession } from '@/modules/cms/hooks/useAdminSession';
 import { useCmsDrawer } from '@/modules/cms/hooks/useCmsDrawer';
 import { usePreviewFrame } from '@/modules/cms/hooks/usePreviewFrame';
+import AdminLogin from '@/modules/cms/ui/AdminLogin';
 import CmsPageHeader from '@/modules/cms/ui/CmsPageHeader';
 import { CMS_SECTION_GUIDANCE } from '@/modules/cms/ui/CmsQuickGuide';
 import CmsSidebar from '@/modules/cms/ui/CmsSidebar';
@@ -23,7 +26,14 @@ import { useTheme } from '@/shared/hooks/useTheme';
 import '@/styles/admin.css';
 import '@/styles/blog.css';
 
+// /admin pide la contraseña antes de montar el panel: sin sesión no se carga ningún dato.
 export default function AdminCmsPage() {
+  const session = useAdminSession();
+  if (session.status !== SESSION_STATUS.OPEN) return <AdminLogin session={session} />;
+  return <AdminWorkspace onLogout={session.logout} />;
+}
+
+function AdminWorkspace({ onLogout }) {
   const [activeTarget, setActiveTarget] = useState(CMS_TARGETS.BLOG);
   const [feedback, setFeedback] = useState(EMPTY_NOTICE);
   const [theme, toggleTheme] = useTheme();
@@ -122,6 +132,11 @@ export default function AdminCmsPage() {
     return () => window.removeEventListener('beforeunload', warnBeforeLeaving);
   }, [hasUnsavedChanges]);
 
+  const logout = () => {
+    if (hasUnsavedChanges && !window.confirm(SESSION_MESSAGES.logoutWithChanges)) return;
+    onLogout();
+  };
+
   const openSite = (site) => {
     if (!sites.openSite(site)) return;
     selectTarget(CMS_TARGETS.STATIC, `/admin/static/${site.id}`);
@@ -157,6 +172,7 @@ export default function AdminCmsPage() {
         canCreateSite={sites.catalogSource === 'api'}
         theme={theme}
         onToggleTheme={toggleTheme}
+        onLogout={logout}
       />
 
       <main className="cms-main" ref={mainRef}>

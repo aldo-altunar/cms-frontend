@@ -1,3 +1,5 @@
+import { getAdminToken } from './adminToken';
+
 export const API_BASE_URL = (process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000/api').replace(/\/$/, '');
 
 export class ApiError extends Error {
@@ -17,12 +19,16 @@ export function apiUrl(path) {
   return `${API_BASE_URL}${path}`;
 }
 
-export function apiFetch(path, { method = 'GET', body, cache } = {}) {
-  const init = { method };
+// Si hay sesión de administración, cada petición lleva el token en Authorization.
+// `token` permite probar una contraseña antes de guardarla.
+export function apiFetch(path, { method = 'GET', body, cache, token = getAdminToken() } = {}) {
+  const headers = {};
+  const init = { method, headers };
   if (body !== undefined) {
-    init.headers = { 'Content-Type': 'application/json' };
+    headers['Content-Type'] = 'application/json';
     init.body = JSON.stringify(body);
   }
+  if (token) headers.Authorization = `Bearer ${token}`;
   if (cache) init.cache = cache;
   return fetch(apiUrl(path), init);
 }

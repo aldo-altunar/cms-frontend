@@ -2419,3 +2419,94 @@ body:has(.cms-layout) {
 .cms-guide-notice.error h4 {
   color: var(--accent-secondary);
 }
+
+/* Pantalla de contraseña de /admin y cierre de sesión */
+.cms-login-layout {
+  align-items: center;
+  justify-content: center;
+  padding: var(--cms-space-3) var(--cms-space-2);
+}
+
+.cms-login-card {
+  width: 100%;
+  max-width: 420px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--cms-space-2);
+  padding: var(--cms-space-4) var(--cms-space-3);
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+}
+
+.cms-login-brand {
+  display: flex;
+  align-items: center;
+  gap: var(--cms-space-1);
+  margin: 0;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.cms-login-brand > span:first-child {
+  color: var(--accent-primary);
+}
+
+.cms-login-card h1 {
+  margin: 0;
+  font-size: 1.5rem;
+  color: var(--text-primary);
+}
+
+.cms-login-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cms-space-2);
+}
+
+.cms-login-form .form-group,
+.cms-login-form .feedback-banner {
+  margin: 0;
+}
+
+.cms-login-form .cms-field-hint {
+  margin: 0;
+}
+
+.cms-login-status {
+  margin: 0;
+  color: var(--text-secondary);
+}
+
+.cms-login-submit {
+  min-height: var(--cms-touch);
+  width: 100%;
+  justify-content: center;
+}
+
+.cms-login-public {
+  align-self: center;
+  min-height: var(--cms-touch);
+  display: inline-flex;
+  align-items: center;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+.cms-login-public:focus-visible,
+.cms-login-submit:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+.sidebar-logout {
+  justify-content: center;
+  border-color: var(--border-strong);
+}
+
+@media (max-width: 600px) {
+  .cms-login-card {
+    padding: var(--cms-space-3) var(--cms-space-2);
+  }
+}

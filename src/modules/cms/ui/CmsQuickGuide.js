@@ -68,6 +68,11 @@ const GUIDE_ACTIONS = [
   {
     title: 'Actualizar datos',
     description: 'Vuelve a consultar las estadísticas más recientes.'
+  },
+  {
+    title: 'Entrar y Salir del CMS',
+    description:
+      'El CMS pide la contraseña de administración al abrirlo y la olvida al cerrar la pestaña. «Salir del CMS», al pie del menú, la borra antes.'
   }
 ];
 

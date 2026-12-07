@@ -38,7 +38,8 @@ export default function CmsSidebar({
   onNewSite,
   canCreateSite,
   theme,
-  onToggleTheme
+  onToggleTheme,
+  onLogout
 }) {
   return (
     <>
@@ -115,6 +116,9 @@ export default function CmsSidebar({
           </Link>
           <button type="button" onClick={onToggleTheme} className="nav-item sidebar-theme-toggle">
             {theme === 'dark' ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro'}
+          </button>
+          <button type="button" onClick={onLogout} className="nav-item sidebar-logout">
+            Salir del CMS
           </button>
         </div>
       </aside>
